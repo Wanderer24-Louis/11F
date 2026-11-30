@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出勤簿</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">勤</div>
+        <div>
+          <h1>出勤簿</h1>
+          <p>登記每天有上班的人，並看出勤頻率。資料存在這台瀏覽器。</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="頁面">
+        <button type="button" data-view="entry">每日登記</button>
+        <button type="button" data-view="analysis">頻率分析</button>
+      </nav>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" class="ghost" id="export-data">匯出備份</button>
+      <label class="file-btn">匯入備份
+        <input id="import-data" type="file" accept="application/json,.json">
+      </label>
+    </div>
+
+    <section id="entry-view">
+      <div class="layout">
+        <section class="card">
+          <h2>人員名冊</h2>
+          <div class="row">
+            <input id="name-input" type="text" placeholder="姓名，可用逗號一次加多人" autocomplete="off">
+            <button type="button" class="primary" id="add-name">加入</button>
+          </div>
+          <div id="roster" class="stack"></div>
+        </section>
+
+        <section class="card">
+          <div class="date-line">
+            <div>
+              <h2>當日出勤</h2>
+              <strong id="date-label"></strong>
+            </div>
+            <label class="field">日期
+              <input id="work-date" type="date">
+            </label>
+          </div>
+          <p id="selected-count" class="meta"></p>
+          <div id="checks" class="stack"></div>
+          <div class="actions">
+            <button type="button" class="primary" id="save-day">儲存這一天</button>
+            <button type="button" class="ghost" id="clear-checks">清除勾選</button>
+            <button type="button" class="danger" id="delete-day">刪除此日紀錄</button>
+          </div>
+          <div class="recent">
+            <h2>最近存檔</h2>
+            <div id="recent"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="analysis-view" class="hidden">
+      <div class="filters">
+        <label>從
+          <input id="from-date" type="date">
+        </label>
+        <label>到
+          <input id="to-date" type="date">
+        </label>
+        <button type="button" class="ghost" id="range-month">本月</button>
+        <button type="button" class="ghost" id="range-all">全部期間</button>
+      </div>
+      <div id="kpis" class="kpis"></div>
+      <div class="analysis-grid">
+        <section class="card">
+          <h2>出勤頻率</h2>
+          <p class="meta">頻率＝這段期間有上班的天數 ÷ 已存檔天數。點一個人可看日期。名冊裡還沒出勤的人也會列出。</p>
+          <div id="ranking"></div>
+        </section>
+        <section class="card">
+          <h2>每日人數</h2>
+          <div id="daily"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/attendance.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
